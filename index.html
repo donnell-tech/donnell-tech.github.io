@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinashe Kufakwaro, software engineer</title>
+<meta name="description" content="Tinashe Kufakwaro, software engineer in Harare. Python, Flask, PostgreSQL, Docker, and building management systems. Open to junior, contract and remote roles.">
+<meta property="og:title" content="Tinashe Kufakwaro, software engineer">
+<meta property="og:description" content="Software engineer in Harare. Built an agent that read handwritten job cards from a WhatsApp group and logged them in Google Sheets.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0e16'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='30' fill='%23ffd23f' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f1f1ee);--muted:light-dark(#4b4b48,#b4b4ae);--rule:light-dark(#111111,#e9e9e4);--card:light-dark(#ffffff,#1b1b1b);--y:#ffd23f;--pen:#d6332b;--night:#0b0e16}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-stretch:72%;font-weight:850;line-height:.95;letter-spacing:-.01em;margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+h2{font-size:clamp(54px,7.5vw,112px);text-transform:uppercase}
+h2 .hl{background:linear-gradient(var(--y),var(--y)) no-repeat 0 86%/100% 32%;padding:0 .04em}
+.js h2 .hl{background-size:0% 32%;transition:background-size 1s cubic-bezier(.2,.7,.2,1) .2s}
+.js .in h2 .hl,.js h2.in .hl{background-size:100% 32%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js h2 .hl{background-size:100% 32%;transition:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--night);color:#ecebe4;overflow:hidden;touch-action:pan-y;padding:clamp(18px,3vw,34px) max(5vw,16px) clamp(160px,26vh,280px)}
+#sky{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hc{position:relative;max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(236,235,228,.22);padding-bottom:12px}
+.top b{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:19px;letter-spacing:.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top nav a{text-decoration:none;font-weight:500;padding-block:10px;color:#ecebe4}
+.top nav a:hover{color:var(--y)}
+.hero h1{font-size:min(12.4vw,21vh,168px);line-height:.86;text-transform:uppercase;color:var(--y);margin-top:clamp(30px,5vw,64px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.lead{max-width:36em;margin-top:clamp(20px,3vw,34px);animation:fade 1s ease .35s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro{font-size:clamp(19px,1.9vw,23px);line-height:1.45;margin:0;max-width:30em}
+.open{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;color:#fff}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(255,210,63,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btns a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid #ecebe4;font-weight:600;text-decoration:none;color:#ecebe4;transition:transform .15s,box-shadow .15s}
+.btns a.go{background:var(--y);border-color:var(--y);color:#111}
+.btns a:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--y)}
+.btns a.go:hover{box-shadow:5px 5px 0 #ecebe4}
+.hint{margin:20px 0 0;font-size:14.5px;color:#aeb3c2;display:flex;gap:10px;align-items:center;max-width:32em}
+.hint svg{flex:none}
+.hint .tch{display:none}
+@media (pointer:coarse){.hint .ptr{display:none}.hint .tch{display:inline}}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln span,.lead,.pulse{animation:none}}
+</style>
+<header class="hero" id="top">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="hc" id="heroContent">
+  <div class="top">
+   <b>TK</b>
+   <nav aria-label="Sections"><a href="#work">Work</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+  <h1><span class="ln"><span>Tinashe</span></span><span class="ln"><span>Kufakwaro</span></span></h1>
+  <div class="lead">
+   <div>
+    <p class="intro">Software engineer in Harare. My last build read handwritten job cards posted to a WhatsApp group of more than 100 people and logged them in Google Sheets.</p>
+    <p class="open"><span class="pulse" aria-hidden="true"></span>Open to junior, contract and remote roles</p>
+   </div>
+   <div class="btns">
+    <a class="go" href="mailto:donnekufa@gmail.com">Email me</a>
+    <a href="https://github.com/donnell-tech" target="_blank" rel="noopener">GitHub</a>
+    <a href="Tinashe_Kufakwaro_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+   </div>
+  </div>
+  <p class="hint"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#ffd23f" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="9" cy="9" r="2" fill="#ffd23f"/></svg><span><span class="ptr">Move your cursor over the buildings.</span><span class="tch">Drag across the buildings.</span> The lights follow you, the way the occupancy sensors I set up across four floors do.</span></p>
+ </div>
+</header>
+
+<style>
+.marquee{background:var(--y);color:#111;border-block:3px solid #111;overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;align-items:center;gap:28px;padding:14px 0;animation:slide 38s linear infinite;will-change:transform}
+.track span{font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:clamp(24px,2.6vw,34px);text-transform:uppercase;line-height:1}
+.track i{width:12px;height:12px;background:#111;border-radius:50%;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee:hover .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+<div class="marquee" aria-hidden="true"><div class="track">
+ <span>Python</span><i></i><span>Flask</span><i></i><span>PostgreSQL</span><i></i><span>Docker</span><i></i><span>GitHub Actions</span><i></i><span>BMS commissioning</span><i></i><span>Schneider HVAC controls</span><i></i><span>React</span><i></i><span>Google Sheets API</span><i></i><span>Structured cabling</span><i></i>
+ <span>Python</span><i></i><span>Flask</span><i></i><span>PostgreSQL</span><i></i><span>Docker</span><i></i><span>GitHub Actions</span><i></i><span>BMS commissioning</span><i></i><span>Schneider HVAC controls</span><i></i><span>React</span><i></i><span>Google Sheets API</span><i></i><span>Structured cabling</span><i></i>
+</div></div>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div{padding:6px clamp(14px,2.5vw,32px);border-left:3px solid var(--rule)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:clamp(60px,7vw,104px);line-height:.9;font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:10px;color:var(--muted);max-width:16em}
+.facts div:nth-child(2){transition-delay:.1s}.facts div:nth-child(3){transition-delay:.2s}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0;border-top:3px solid var(--rule);padding:16px 0}.facts div:first-child{border-top:0}}
+</style>
+<section class="band" aria-label="Key figures" style="padding-block:clamp(36px,5vw,64px);border-bottom:3px solid var(--rule)">
+ <div class="wrap facts">
+  <div class="rv"><b data-count="100" data-suffix="+">100+</b><span>people in the WhatsApp group my agent read job cards from</span></div>
+  <div class="rv"><b data-count="47">47</b><span>automated tests in my money-transfer API</span></div>
+  <div class="rv"><b>2:1</b><span>BSc (Hons) Software Engineering, Africa University, 2026</span></div>
+ </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);margin-top:clamp(26px,3vw,44px);align-items:start}
+.split h3{font-size:clamp(36px,3.8vw,52px)}
+.split p{margin:16px 0 0;max-width:36em}
+.hard{margin:24px 0 0;padding:0;list-style:none;border-top:3px solid var(--rule)}
+.hard li{padding:13px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px}
+.hard li b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:28px;line-height:1;color:var(--pen)}
+.stack{font-size:15px;color:var(--muted)}
+.log{margin:0;background:var(--card);border:2.5px solid var(--rule);box-shadow:10px 10px 0 var(--y)}
+.log-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:2.5px solid var(--rule);font-size:13.5px;color:var(--muted)}
+.live{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--pen);animation:blink 1.4s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.paper{position:relative;margin:16px 14px 6px;padding:10px 16px 12px;min-height:84px;background:#fbf8ee repeating-linear-gradient(transparent 0 33px,#cfd8e8 33px 34px);color:#1f3fa0;border:1px solid #e3dccb;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.paper-label{display:block;font-size:12px;color:#6b6656;margin-bottom:2px}
+.ink{margin:0;font:600 clamp(24px,2.5vw,31px)/1.2 Caveat,"Segoe Print","Bradley Hand",cursive;transform:rotate(-1deg);transform-origin:left}
+.js .ink{clip-path:inset(0 100% 0 0)}
+.ink.write{animation:write 1.4s cubic-bezier(.45,.1,.55,.9) forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.arrow{display:flex;align-items:center;gap:8px;padding:2px 14px;font-size:12.5px;color:var(--muted)}
+.arrow svg{flex:none}
+.sheet{width:calc(100% - 28px);margin:6px 14px 0;border-collapse:collapse;font-size:14px}
+.sheet th{text-align:left;font-weight:600;font-size:12.5px;padding:7px 8px;border:1px solid light-dark(#cfcfc8,#3a3a38);background:light-dark(#f1f1ec,#242424)}
+.sheet td{padding:7px 8px;border:1px solid light-dark(#dcdcd5,#333331);vertical-align:top}
+.sheet tr.new td{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:var(--y);color:#111}100%{background:transparent}}
+.chk{display:inline-block;background:var(--pen);color:#fff;font-size:12px;font-weight:600;padding:1px 8px}
+.tally{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 14px 14px;font-size:13.5px;color:var(--muted)}
+.tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:920px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sheet .d{display:none}.sheet{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}.js .ink{clip-path:none}.sheet tr.new td{animation:none}}
+</style>
+<main>
+<section class="band" id="work">
+ <div class="wrap">
+  <h2 class="rv"><span class="hl">Work</span></h2>
+  <div class="split">
+   <div class="rv">
+    <h3>The job-card agent</h3>
+    <p>At Tendo Electronics, field technicians filled in job cards by hand and posted them as PDFs to the operations WhatsApp group, which has more than 100 people. Someone then had to type each card into a spreadsheet.</p>
+    <p>I built an agent that reads those handwritten cards and logs them in Google Sheets. Faults get their own tab, it reminds the team about scheduled jobs, and any card it can't read with confidence is flagged for a person to check.</p>
+    <ol class="hard">
+     <li><b>1</b><span>WhatsApp Web isn't built to be automated, so getting every attachment out reliably took real debugging.</span></li>
+     <li><b>2</b><span>No card could go missing, even when a download failed.</span></li>
+     <li><b>3</b><span>Early on the model kept calling routine services faults. I fixed it so services never land on the faults tab.</span></li>
+    </ol>
+    <p class="stack">Python, a vision model and the Google Sheets API. The code is private.</p>
+   </div>
+   <figure class="log rv" id="log" aria-label="Animated sample: a handwritten note becomes a row in a spreadsheet">
+    <div class="log-top"><span class="live"><i aria-hidden="true"></i>What the team saw</span><span>Sample data, made up</span></div>
+    <div class="paper"><span class="paper-label">New card in the group</span><p class="ink" id="ink">CH-01 PPM. Cleaned coils, checked gas.</p></div>
+    <div class="arrow"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v14M2 10l5 6 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Logged in Google Sheets</div>
+    <table class="sheet">
+     <thead><tr><th class="d">Date</th><th>Client</th><th>Job type</th><th>Fault</th><th>Status</th></tr></thead>
+     <tbody id="rows">
+      <tr><td class="d">20/12</td><td>Mopane Data Centre</td><td>Service</td><td>No</td><td>Logged</td></tr>
+      <tr><td class="d">20/12</td><td>Kariba Court</td><td>Not ticked</td><td>?</td><td><span class="chk">Check</span></td></tr>
+      <tr><td class="d">19/12</td><td>Baobab Retail</td><td>Inspection</td><td>No</td><td>Logged</td></tr>
+     </tbody>
+    </table>
+    <div class="tally"><span>Rows logged <b id="tRows">3</b></span><span>On the faults tab <b id="tFaults">0</b></span><span>Waiting for a person <b id="tCheck">1</b></span></div>
+   </figure>
+  </div>
+
+  <style>
+  .api{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(64px,8vw,112px);padding-top:clamp(28px,3vw,40px);border-top:3px solid var(--rule);align-items:center}
+  .api h3{font-size:clamp(36px,3.8vw,52px)}
+  .api p{margin:16px 0 0;max-width:36em}
+  .term{background:#111;color:#f1f1ee;border:2.5px solid var(--rule);box-shadow:10px 10px 0 var(--y);font:15px/1.85 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+  .term .bar{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid #2c2c2c}
+  .term .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+  .term pre{margin:0;padding:18px 22px 22px;min-height:132px;white-space:pre-wrap;font:inherit}
+  .term .p{color:var(--y)}
+  .cur{display:inline-block;width:.6em;height:1.1em;background:var(--y);vertical-align:-.2em;animation:blink 1s steps(2,start) infinite}
+  @media(max-width:920px){.api{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <article class="api rv">
+   <div>
+    <h3>Money-transfer API</h3>
+    <p>A take-home assessment: a Flask and PostgreSQL REST API with 47 automated pytest tests, a Docker Compose setup, and GitHub Actions CI that runs the tests and starts the service on every push.</p>
+    <p><a href="https://github.com/donnell-tech/wiremit-prac" target="_blank" rel="noopener">github.com/donnell-tech/wiremit-prac</a></p>
+   </div>
+   <div class="term" id="term" role="img" aria-label="Terminal: docker compose up, then pytest collects 47 tests"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><pre id="termText"><span class="p">$</span> docker compose up -d
+<span class="p">$</span> pytest
+collected 47 items <span class="cur"></span></pre></div>
+  </article>
+
+  <style>
+  .older{margin-top:clamp(64px,8vw,112px);border-top:3px solid var(--rule);padding-top:clamp(28px,3vw,40px)}
+  .older h3{font-size:clamp(32px,3.2vw,44px)}
+  .older ul{list-style:none;margin:18px 0 0;padding:0}
+  .older li{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px 10px;border-bottom:1px solid var(--rule);isolation:isolate}
+  .older li::before{content:"";position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1);z-index:-1}
+  .older li:hover::before{transform:none}
+  .older li:hover,.older li:hover span{color:#111}
+  .older li b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:38px;line-height:1}
+  .older li strong{display:block;font-weight:600}
+  .older li span{color:var(--muted)}
+  @media(max-width:520px){.older li{grid-template-columns:minmax(0,1fr);gap:4px}}
+  @media (prefers-reduced-motion:reduce){.older li::before{transition:none}}
+  </style>
+  <div class="older rv">
+   <h3>Earlier projects</h3>
+   <ul>
+    <li><b>2025</b><div><strong>Sunflower solar tracker</strong><span>A dual-axis tracker that follows the sun with light and motion sensors. Measured output was about 20% higher than a fixed mount.</span></div></li>
+    <li><b>2024</b><div><strong>Speech and text chatbot</strong><span>An assistant built on GPT APIs with speech-to-text and text-to-speech. I also designed its interface.</span></div></li>
+    <li><b>2024</b><div><strong>E-commerce storefront</strong><span>I coordinated a small team on a responsive store with secure checkout, and handled listings and bug fixes.</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+#path{border-top:3px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(26px,3vw,44px)}
+.two article{border-top:3px solid var(--rule);padding-top:18px}
+.two article:nth-child(2){transition-delay:.12s}
+.two .when{display:inline-block;background:var(--y);color:#111;font-weight:600;padding:2px 10px}
+.two h3{font-size:clamp(32px,3.2vw,44px);margin-top:14px}
+.two .org{margin:6px 0 0;color:var(--muted)}
+.two ul{margin:14px 0 0;padding-left:1.2em}.two li{margin:8px 0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="path">
+ <div class="wrap">
+  <h2 class="rv"><span class="hl">Experience</span></h2>
+  <div class="two">
+   <article class="rv">
+    <span class="when">Aug 2025 to Jun 2026</span>
+    <h3>Engineering intern</h3>
+    <p class="org">Tendo Electronics, Harare</p>
+    <ul>
+     <li>Built and deployed the job-card agent above.</li>
+     <li>Commissioned and configured building management systems on new commercial sites, including the Ecobank and Stanbic head offices.</li>
+     <li>Worked on HVAC controls on new builds in the Harare CBD, mostly with Schneider Electric controllers and field devices.</li>
+     <li>Installed and terminated Belden, Cat 6 and 2-pair instrumentation cabling for data centre and BMS networks.</li>
+     <li>Set up smart lighting across four floors, with occupancy sensors that switch off lights in empty spaces.</li>
+    </ul>
+   </article>
+   <article class="rv">
+    <span class="when">2022 to 2026</span>
+    <h3>BSc (Hons) Software Engineering</h3>
+    <p class="org">Africa University</p>
+    <ul>
+     <li>Upper Second Class (2:1), GPA 3.27</li>
+     <li>Dissertation on building security testing into software delivery pipelines</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+#skills{border-top:3px solid var(--rule)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;margin-top:clamp(26px,3vw,44px)}
+.sk div{border-top:1px solid var(--rule);padding-top:12px}
+.sk b{display:block;font-weight:600}
+.sk span{color:var(--muted)}
+@media(max-width:860px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2 class="rv"><span class="hl">Skills</span></h2>
+  <div class="sk rv"><div><b>Languages</b><span>Python, C#, JavaScript</span></div><div><b>Web</b><span>React, Node.js, Flask, Django, .NET, HTML, CSS</span></div><div><b>Data</b><span>PostgreSQL, MySQL, MongoDB</span></div><div><b>Tools</b><span>Docker, Git, GitHub Actions, pytest, REST APIs, Google Sheets API</span></div><div><b>Building systems</b><span>BMS commissioning, Schneider Electric HVAC controls, occupancy lighting, structured cabling</span></div><div><b>Spoken</b><span>English, Shona, French (conversational)</span></div></div>
+ </div>
+</section>
+</main>
+
+<style>
+.contact{position:relative;overflow:hidden;background:var(--night);color:#ecebe4;border-top:3px solid #111}
+.bgword{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;display:inline-flex;animation:slide 60s linear infinite}
+.bgword span{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:900;font-size:clamp(160px,24vw,340px);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(236,235,228,.07);padding-right:.3em}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(46px,6vw,88px);color:#fff}
+.mail{display:inline-block;margin-top:18px;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:clamp(34px,6.4vw,96px);line-height:1;overflow-wrap:anywhere;text-decoration-thickness:5px;color:var(--y);transition:transform .2s}
+.mail:hover{transform:translateX(8px)}
+.cfoot{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:30px;padding-top:16px;border-top:2px solid rgba(236,235,228,.22);color:#b9bdc9}
+.cfoot p{margin:0}
+@media (prefers-reduced-motion:reduce){.bgword{animation:none}.mail{transition:none}}
+</style>
+<footer class="band contact" id="contact">
+ <div class="bgword" aria-hidden="true"><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span></div>
+ <div class="wrap">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:donnekufa@gmail.com">donnekufa@gmail.com</a>
+  <div class="cfoot">
+   <p>+263 77 976 7394</p>
+   <p><a href="https://github.com/donnell-tech" target="_blank" rel="noopener">github.com/donnell-tech</a></p>
+   <p>Harare, Zimbabwe</p>
+   <p>References on request</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Reveal on scroll, count-ups, terminal typing */
+{
+ const countUp = el => {
+  const end = +el.dataset.count, suf = el.dataset.suffix || '';
+  if (reduceMotion) { el.textContent = end + suf; return; }
+  const t0 = performance.now(), dur = 1300;
+  const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); };
+  el.textContent = '0' + suf; requestAnimationFrame(tick);
+ };
+ const typeTerm = () => {
+  const pre = document.getElementById('termText');
+  if (reduceMotion || !pre) return;
+  const lines = [['$', ' docker compose up -d'], ['$', ' pytest'], ['', 'collected 47 items']];
+  const cursor = '<span class="cur"></span>';
+  let li = 0, ci = 0, html = '';
+  pre.innerHTML = cursor;
+  const step = () => {
+   if (li >= lines.length) { pre.innerHTML = html + ' ' + cursor; return; }
+   const [p, txt] = lines[li];
+   if (!p) { html += (li ? '\n' : '') + txt; li++; pre.innerHTML = html + ' ' + cursor; setTimeout(step, 300); return; }
+   if (ci === 0) html += (li ? '\n' : '') + '<span class="p">$</span>';
+   ci++;
+   pre.innerHTML = html + txt.slice(0, ci) + cursor;
+   if (ci >= txt.length) { html += txt; li++; ci = 0; setTimeout(step, 650); }
+   else setTimeout(step, 55 + Math.random() * 60);
+  };
+  setTimeout(step, 400);
+ };
+ const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  if (e.target.querySelector('#term')) typeTerm();
+ }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+ document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+
+/* Live log: handwritten note, then a new row */
+{
+ const ink = document.getElementById('ink'), rows = document.getElementById('rows');
+ const tR = document.getElementById('tRows'), tF = document.getElementById('tFaults'), tC = document.getElementById('tCheck');
+ const entries = [
+  ['B/D FCU-3.14 not cooling. Replaced capacitor.', 'Riverbend Medical', 'Breakdown', 'Yes'],
+  ['Main door not releasing. Reset controller.', 'Sable Logistics', 'Call-out', 'Yes'],
+  ['Installed 6 temp sensors, 4th floor.', 'Granite Ridge', 'Installation', 'No'],
+  ['Cam 7 offline. Replaced PoE injector.', 'Mopane Data Centre', 'Call-out', 'Yes'],
+  ['Monthly lighting check, all floors OK.', 'Baobab Retail', 'Inspection', 'No'],
+  ['C/O AHU-03 v. noisy, rattling', 'Kariba Court', 'Not ticked', '?'],
+  ['CH-01 PPM. Cleaned coils, checked gas.', 'Mopane Data Centre', 'Service', 'No']
+ ];
+ let n = 0, total = 3, faults = 0, checks = 1, inView = false, busy = false;
+ const fmt = k => { const d = new Date(2026, 11, 21 + Math.floor(k / 2)); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+ const cell = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
+ const next = () => {
+  if (!inView || document.hidden) { busy = false; return; }
+  busy = true;
+  const [note, client, job, fault] = entries[n % entries.length];
+  ink.textContent = note; ink.classList.remove('write'); void ink.offsetWidth; ink.classList.add('write');
+  setTimeout(() => {
+   const tr = document.createElement('tr'); tr.className = 'new';
+   tr.append(cell(fmt(n), 'd'), cell(client), cell(job), cell(fault));
+   const st = document.createElement('td');
+   if (job === 'Not ticked') { st.innerHTML = '<span class="chk">Check</span>'; checks++; } else st.textContent = 'Logged';
+   tr.append(st); rows.prepend(tr);
+   while (rows.children.length > 5) rows.lastElementChild.remove();
+   total++; if (fault === 'Yes') faults++;
+   tR.textContent = total; tF.textContent = faults; tC.textContent = checks;
+   n++;
+   setTimeout(next, 1900);
+  }, 1700);
+ };
+ if (!reduceMotion) {
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && !busy) next(); }, { threshold: .25 }).observe(document.getElementById('log'));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && inView && !busy) next(); });
+ }
+}
+
+/* Night skyline: windows light up near the pointer, like occupancy sensors */
+{
+ const hero = document.getElementById('top'), cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+ const content = document.getElementById('heroContent');
+ const R = 82, HOLD = 1700, CELL = 12;
+ let W = 0, H = 0, dpr = 1, base = null, wins = [], rooms = [], fans = [], beacon = null, walkers = [], skyTop = 0;
+ let px = -1e4, py = -1e4, inside = false, lastPointer = -1e9, raf = 0, visible = true, last = 0;
+ const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+ function build() {
+  const r = hero.getBoundingClientRect();
+  W = Math.round(r.width); H = Math.round(r.height);
+  if (!W || !H) return;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const obs = [];
+  const add = (q, bottom) => obs.push({ l: q.left - r.left - 18, rr: q.right - r.left + 18, b: (bottom ?? q.bottom) - r.top });
+  content.querySelectorAll('.top, .intro, .open, .btns a, .hint > span').forEach(el => add(el.getBoundingClientRect()));
+  content.querySelectorAll('h1 .ln').forEach(ln => add(ln.firstElementChild.getBoundingClientRect(), ln.getBoundingClientRect().bottom));
+  const ceil = (x0, x1) => { let m = 0; for (const o of obs) if (o.rr > x0 && o.l < x1) m = Math.max(m, o.b); return m; };
+  const room = (x0, x1) => Math.max(40, Math.min(H * .82, H - ceil(x0, x1) - 20));
+  skyTop = H;
+  const rand = rng(20001026 + W);
+  base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+  const b = base.getContext('2d'); b.scale(dpr, dpr);
+  const g = b.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#080b13'); g.addColorStop(.7, '#0e1320'); g.addColorStop(1, '#1a2134');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  b.fillStyle = 'rgba(255,255,255,.28)';
+  for (let i = 0; i < W / 40; i++) b.fillRect(rand() * W, rand() * H * .85, 1.3, 1.3);
+  b.fillStyle = '#0d111c';
+  for (let x = -20; x < W;) { const w = 36 + rand() * 80, h = room(x, x + w) * (.3 + rand() * .6); b.fillRect(x, H - h, w, h); x += w + rand() * 4; }
+  wins = []; rooms = []; fans = []; walkers = [];
+  const shades = ['#121726', '#151b2b', '#181f31', '#1c2337'];
+  let tallest = null;
+  for (let x = -6; x < W;) {
+   const w = Math.round(62 + rand() * 98), h = Math.round(room(x, x + w) * (.5 + rand() * .5)), top = H - h;
+   skyTop = Math.min(skyTop, top);
+   b.fillStyle = shades[(rand() * shades.length) | 0]; b.fillRect(x, top, w, h);
+   b.fillStyle = 'rgba(255,255,255,.07)'; b.fillRect(x, top, w, 2);
+   const cols = Math.floor((w - 12) / CELL), rows = Math.floor((h - 26) / 18);
+   const ox = x + (w - (cols * CELL - 5)) / 2, first = wins.length;
+   for (let ri = 0; ri < rows; ri++) for (let c = 0; c < cols; c++) {
+    const on = rand() < .05;
+    wins.push({ x: ox + c * CELL, y: top + 14 + ri * 18, b: on ? 1 : 0, always: on, seen: -1e9 });
+   }
+   if (cols > 0 && rows > 0) rooms.push({ ox, cols, rows, first });
+   if (!tallest || h > tallest.h) tallest = { x, w, top, h };
+   if (w > 84 && rand() < .45) fans.push({ x: x + 18 + rand() * (w - 36), y: top - 9, a: rand() * 6, s: 3 + rand() * 3 });
+   x += w + Math.round(3 + rand() * 9);
+  }
+  b.fillStyle = '#222b3e';
+  for (const f of fans) b.fillRect(f.x - 12, f.y - 1, 24, 10);
+  if (tallest) { beacon = { x: tallest.x + tallest.w / 2, y: tallest.top - 16 }; b.fillRect(beacon.x - 1, beacon.y, 2, 16); }
+  b.fillStyle = '#080a11'; b.fillRect(0, H - 5, W, 5);
+  const wr = rng(7);
+  for (let i = 0; i < 5 && rooms.length; i++) walkers.push(spawn(wr));
+ }
+ function spawn(rand) {
+  const room = rooms[(rand() * rooms.length) | 0];
+  return { room, row: (rand() * room.rows) | 0, x: room.ox + rand() * room.cols * CELL, v: (rand() < .5 ? -1 : 1) * (16 + rand() * 22), pause: 0 };
+ }
+ function walk(w, dt, now) {
+  let room = w.room;
+  if (w.pause > 0) w.pause -= dt; else w.x += w.v * dt / 1000;
+  const left = room.ox, right = room.ox + (room.cols - 1) * CELL;
+  if (w.x < left || w.x > right) {
+   w.v = -w.v; w.x = Math.max(left, Math.min(right, w.x)); w.pause = 500 + Math.random() * 1600;
+   if (Math.random() < .5) w.row = Math.max(0, Math.min(room.rows - 1, w.row + (Math.random() < .5 ? -1 : 1)));
+   if (Math.random() < .3) { room = w.room = rooms[(Math.random() * rooms.length) | 0]; w.row = (Math.random() * room.rows) | 0; w.x = room.ox + Math.random() * (room.cols - 1) * CELL; }
+  }
+  const c = Math.round((w.x - room.ox) / CELL);
+  for (let d = -1; d <= 1; d++) { const cc = c + d; if (cc >= 0 && cc < room.cols) wins[room.first + w.row * room.cols + cc].seen = now; }
+ }
+ function draw(now, instant) {
+  if (!base) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(base, 0, 0, W, H);
+  const active = inside && now - lastPointer < 2500;
+  if (active) { const r2 = R * R; for (const w of wins) { const dx = w.x + 3.5 - px, dy = w.y + 4.5 - py; if (dx * dx + dy * dy < r2) w.seen = now; } }
+  ctx.beginPath();
+  for (const w of wins) {
+   const target = w.always || now - w.seen < HOLD ? 1 : 0;
+   w.b = instant ? target : w.b + (target - w.b) * (target > w.b ? .2 : .045);
+   if (w.b < .02) ctx.rect(w.x, w.y, 7, 9);
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fill();
+  for (const w of wins) {
+   if (w.b < .02) continue;
+   const k = w.b;
+   ctx.fillStyle = `rgba(255,200,60,${.16 * k})`; ctx.fillRect(w.x - 4, w.y - 4, 15, 17);
+   ctx.fillStyle = `rgb(${34 + 221 * k | 0},${40 + 170 * k | 0},${58 + 5 * k | 0})`; ctx.fillRect(w.x, w.y, 7, 9);
+  }
+  ctx.strokeStyle = '#59647c'; ctx.lineWidth = 1.6;
+  for (const f of fans) {
+   ctx.save(); ctx.translate(f.x, f.y + 4); ctx.rotate(f.a);
+   ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(8, 0); ctx.moveTo(0, -3.5); ctx.lineTo(0, 3.5); ctx.stroke(); ctx.restore();
+  }
+  if (beacon) {
+   const on = reduceMotion || Math.sin(now / 420) > .55;
+   ctx.fillStyle = on ? 'rgba(214,51,43,.35)' : 'rgba(214,51,43,.08)'; ctx.beginPath(); ctx.arc(beacon.x, beacon.y, 7, 0, 7); ctx.fill();
+   ctx.fillStyle = on ? '#ff4a3d' : '#5a2320'; ctx.beginPath(); ctx.arc(beacon.x, beacon.y, 2.4, 0, 7); ctx.fill();
+  }
+  if (active && py > skyTop - R) {
+   ctx.setLineDash([5, 6]); ctx.strokeStyle = 'rgba(255,210,63,.45)'; ctx.lineWidth = 1.5;
+   ctx.beginPath(); ctx.arc(px, py, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+   ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(px, py, 3, 0, 7); ctx.fill();
+  }
+ }
+ function frame(t) {
+  raf = 0;
+  const dt = Math.min(60, last ? t - last : 16); last = t;
+  const idle = t - lastPointer > 2500;
+  walkers.forEach((w, i) => { if (idle || i < 2) walk(w, dt, t); });
+  for (const f of fans) f.a += f.s * dt / 1000;
+  draw(t, false);
+  if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+ }
+ const start = () => { if (!raf && !reduceMotion && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+ const point = e => {
+  const r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; inside = true; lastPointer = performance.now();
+  if (reduceMotion) draw(performance.now(), true);
+ };
+ hero.addEventListener('pointermove', point);
+ hero.addEventListener('pointerdown', point);
+ document.addEventListener('pointerout', e => { if (!e.relatedTarget) inside = false; });
+ hero.addEventListener('pointerleave', () => { inside = false; if (reduceMotion) draw(performance.now(), true); });
+ let rt = 0;
+ const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(performance.now(), true); start(); }, 120); };
+ new ResizeObserver(rebuild).observe(hero);
+ new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
+ document.addEventListener('visibilitychange', start);
+ if (document.fonts) document.fonts.ready.then(rebuild);
+ setTimeout(rebuild, 1500);
+ build(); draw(performance.now(), true); start();
+}
+</script>
+</body>
+</html>
